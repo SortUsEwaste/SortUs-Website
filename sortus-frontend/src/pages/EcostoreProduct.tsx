@@ -179,6 +179,7 @@ interface ProductDetailCardProps {
   onNavigate: () => void;
 }
 
+
 const ProductDetailCard: React.FC<ProductDetailCardProps> = ({
   selectedProduct,
   onNavigate,
