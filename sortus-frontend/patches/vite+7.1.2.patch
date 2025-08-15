@@ -1,0 +1,21 @@
+diff --git a/node_modules/vite/dist/node/chunks/dep-CMEinpL-.js b/node_modules/vite/dist/node/chunks/dep-CMEinpL-.js
+index 6cfccb3..dfdfa2e 100644
+--- a/node_modules/vite/dist/node/chunks/dep-CMEinpL-.js
++++ b/node_modules/vite/dist/node/chunks/dep-CMEinpL-.js
+@@ -2694,9 +2694,13 @@ const requestQuerySplitRE = /\?(?!.*[/|}])/;
+ const requestQueryMaybeEscapedSplitRE = /\\?\?(?!.*[/|}])/;
+ const blankReplacer = (match) => " ".repeat(match.length);
+ function getHash(text, length = 8) {
+-	const h$2 = crypto.hash("sha256", text, "hex").substring(0, length);
+-	if (length <= 64) return h$2;
+-	return h$2.padEnd(length, "_");
++  const h$2 = crypto
++    .createHash("sha256")
++    .update(text)
++    .digest("hex")
++    .substring(0, length);
++  if (length <= 64) return h$2;
++  return h$2.padEnd(length, "_");
+ }
+ const requireResolveFromRootWithFallback = (root, id) => {
+ 	const found$1 = resolvePackageData(id, root) || resolvePackageData(id, _dirname);
