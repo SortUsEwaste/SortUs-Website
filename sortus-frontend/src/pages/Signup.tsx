@@ -63,9 +63,10 @@ const Signup: React.FC = () => {
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
   const validatePassword = (password: string) =>
-    /^(?=.[a-z])(?=.[A-Z])(?=.\d)(?=.[@$!%?#&])[A-Za-z\d@$!%?#&]{8,}$/.test(
-      password
-    );
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%?#&])[A-Za-z\d@$!%?#&]{8,}$/
+      .test(
+        password
+      );
 
   const validateContactNo = (contact: string) => /^\d{10}$/.test(contact);
 
@@ -119,15 +120,17 @@ const Signup: React.FC = () => {
       };
 
       const response = await axios.post(
-        `${process.env.REACT_APP_API_URL}/api/auth/register`,
+        `${import.meta.env.VITE_API_URL}/api/auth/register`,
         registrationData,
         { withCredentials: true }
       );
 
+      console.log("check on line no 127 : ", response);
+
       if (response?.data?.data?.user) {
         navigate("/");
-        await refreshLoginContext();
-        setUser(response?.data?.data?.user);
+        // await refreshLoginContext();
+        // setUser(response?.data?.data?.user);
       } else {
         setErrors({
           general: response?.data?.data?.message || "Signup failed",

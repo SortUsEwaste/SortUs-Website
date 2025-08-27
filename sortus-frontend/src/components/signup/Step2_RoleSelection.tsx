@@ -17,9 +17,7 @@ const Step2 = ({ nextStep, prevStep, updateFormData }: any) => {
         onChange={(e) => setRole(e.target.value)}
       >
         <option value="">Select Role</option>
-        <option value="individual">Individual</option>
-        <option value="industry">Industry</option>
-        <option value="institute">Institute</option>
+        <option value="user">User</option>
         <option value="logistic">Logistic</option>
         <option value="admin">Admin</option>
       </select>
