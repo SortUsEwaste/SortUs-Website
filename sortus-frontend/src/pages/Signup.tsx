@@ -43,7 +43,7 @@ const Signup: React.FC = () => {
     id_proof: null as File | null,
   });
 
-  const { setUser, setLoading, refreshLoginContext } = useContext(
+  const { setLoading } = useContext(
     AuthContext
   ) as AuthContextType;
   const [errors, setErrors] = useState<{ general?: string }>({});
